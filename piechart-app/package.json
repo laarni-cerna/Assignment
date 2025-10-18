@@ -1,0 +1,12 @@
+{
+  "name": "chart-generator",
+  "version": "1.0.0",
+  "description": "A web application to generate bar or pie charts.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

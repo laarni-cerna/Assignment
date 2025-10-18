@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chart Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <h1>Chart Generator</h1>
+
+    <div id="chart-selection">
+        <label for="chart-type">Select Chart Type:</label>
+        <select id="chart-type">
+            <option value="pie">Pie Chart</option>
+            <option value="bar">Bar Chart</option>
+        </select>
+    </div>
+
+    <hr>
+
+    <div id="input-forms-container">
+        
+        <form id="pie-chart-form" class="chart-form">
+            <h2>Pie Chart Specifications</h2>
+
+            <div class="input-group">
+                <label for="pie-chart-title">Chart Title:</label>
+                <input type="text" id="pie-chart-title" value="Sales Distribution" required>
+            </div>
+
+            <div class="input-group">
+                <label for="num-sectors">Number of Sectors (2-6):</label>
+                <input type="number" id="num-sectors" min="2" max="6" value="3" required>
+                <button type="button" id="update-sectors-btn">Update Sectors</button>
+            </div>
+
+            <div class="input-group">
+                <label for="total-value">Total Value of All Sectors:</label>
+                <input type="number" id="total-value" value="1000" min="1" required>
+            </div>
+            
+            <div id="sector-inputs"></div>
+            
+            <button type="submit">Generate Pie Chart</button>
+        </form>
+
+        <form id="bar-chart-form" class="chart-form hidden">
+            <h2>Bar Chart Specifications</h2>
+
+            <div class="input-group">
+                <label for="bar-chart-title">Chart Title:</label>
+                <input type="text" id="bar-chart-title" value="Monthly Performance" required>
+            </div>
+
+            <div class="input-group">
+                <label for="num-bars">Number of Bars (Max 10):</label>
+                <input type="number" id="num-bars" min="2" max="10" value="4" required>
+                <button type="button" id="update-bars-btn">Update Bars</button>
+            </div>
+            
+            <div id="bar-inputs">
+                </div>
+            
+            <button type="submit">Generate Bar Chart</button>
+        </form>
+
+    </div>
+
+    <hr>
+
+    <div id="chart-container">
+        <div id="chart-title-display"></div>
+        <div id="chart-display-area">
+            <svg id="chart-svg"></svg>
+        </div>
+        <div id="legend"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

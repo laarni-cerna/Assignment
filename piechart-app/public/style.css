@@ -1,0 +1,95 @@
+/* public/style.css */
+body {
+    font-family: sans-serif;
+    margin: 20px;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #0056b3;
+}
+
+#pie-chart-form, #bar-chart-form, #chart-container, #chart-selection {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-group input[type="text"], 
+.input-group input[type="number"],
+#chart-type {
+    width: calc(100% - 12px);
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* New CSS for form visibility */
+.hidden {
+    display: none;
+}
+
+/* Chart Area Styling */
+#chart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+}
+
+/* Flexible container for SVG to handle both pie and bar dimensions */
+#chart-display-area {
+    width: 100%;
+    max-width: 800px; /* Allow bar charts to be wider */
+    display: flex;
+    justify-content: center;
+}
+
+#chart-svg {
+    /* Set max width/height for pie chart constraint, but allow flexibility for bar chart */
+    max-height: 500px; 
+    display: block;
+    margin: 20px 0;
+}
+
+#chart-title-display {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Legend Styling (ensure it doesn't overlap the chart) */
+#legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 10px;
+    max-width: 700px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 5px 15px;
+}
+
+.legend-color-box {
+    width: 15px;
+    height: 15px;
+    margin-right: 8px;
+    border: 1px solid #333;
+}
