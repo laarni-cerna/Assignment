@@ -36,6 +36,36 @@ h1 {
     max-width: 1200px;
 }
 
+/* Update the main header container to ensure it spans the top */
+.main-header {
+    background-color: #f5f5f5; /* Match the light grey background of the image */
+    padding: 20px 0; /* Add vertical padding */
+    text-align: left; /* Align text to the left */
+    /* If you have a max-width on your body/container, you might need to adjust here */
+    border-bottom: 1px solid #e0e0e0; /* Optional: A subtle line below the header */
+}
+
+/* Style the h1 text for "Chartastic" */
+.main-header h1 {
+    /* Use the same bold purple color (or very close) */
+    color: #5b2890; 
+    
+    /* Increase size significantly */
+    font-size: 48px; 
+    
+    /* Ensure it's bold */
+    font-weight: 700; 
+    
+    /* Remove default margins for cleaner look */
+    margin: 0; 
+    
+    /* Align the text with the content in the main container (adjust 'auto' if necessary) */
+    max-width: 1200px; /* Should match your main .container max-width */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px; /* Add horizontal padding to prevent text touching edges */
+}
+
 /* --- Tab Navigation Styling --- */
 .tab-navigation {
     display: flex;
@@ -91,6 +121,10 @@ h1 {
     color: #666;
     margin: 0 0 20px 0;
     font-size: 0.9rem;
+}
+/* Bar Chart */
+.hidden {
+    display: none !important;
 }
 
 /* Input Styles */
@@ -165,12 +199,26 @@ input::placeholder {
 .chart-display-panel {
     background-color: var(--panel-bg);
     border-radius: 8px;
-    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05); /* Subtle inner shadow */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%; /* Ensure it matches the height of the config panel */
-    min-height: 500px; /* Prevent it from collapsing too small */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05); 
+    
+    /* MODIFIED FLEX PROPERTIES */
+    display: flex; 
+    flex-direction: column; /* Stack chart elements vertically */
+    justify-content: flex-start; /* Aligns content to the top */
+    align-items: flex-start; /* Aligns chart to the left/start of the panel */
+    
+    padding: 25px; /* Add internal padding for breathing room */
+
+    height: 100%; 
+    min-height: 500px;
+}
+
+/* Also ensure the actual chart container inside doesn't have alignment issues */
+#chart-display-area {
+    /* Override any default chart area centering if necessary */
+    margin: 0; 
+    padding: 0;
+    width: 100%; /* Important for proper rendering in flex container */
 }
 
 .no-chart-content {
@@ -192,4 +240,63 @@ input::placeholder {
 .no-chart-content p {
     font-size: 0.9rem;
     margin: 0;
+}
+
+/* --- Responsive Adjustments (Media Queries) --- */
+
+/* For screens smaller than 1024px (Tablets/Smaller Laptops) */
+@media (max-width: 1024px) {
+    .container {
+        /* Add more horizontal padding for screens that start to shrink */
+        padding: 0 15px;
+    }
+    
+    .content-grid {
+        /* Reduce gap for tighter layout */
+        gap: 20px;
+    }
+}
+
+
+/* For screens smaller than 768px (Standard Tablets and Mobile Phones) */
+@media (max-width: 768px) {
+    
+    /* CRITICAL FIX: Change the grid layout to stack vertically */
+    .content-grid {
+        display: flex; /* Switch to flexbox for easier vertical stacking */
+        flex-direction: column; /* Stack the config and chart panels */
+        gap: 30px; /* Space between the stacked panels */
+    }
+
+    /* Ensure the tab navigation and header content is centered */
+    .main-header h1 {
+        font-size: 36px; /* Shrink header text */
+    }
+
+    .tab-navigation {
+        justify-content: center;
+    }
+
+    /* Ensure panels take up full width */
+    .config-panel,
+    .chart-display-panel {
+        width: 100%;
+        min-height: auto; /* Allow chart display to shrink/grow as needed */
+    }
+    
+    /* Shrink the font size of form elements if needed */
+    .config-panel .input-group label {
+        font-size: 0.9em;
+    }
+    
+    /* Make input rows also stack if they contain two groups side-by-side */
+    .input-row {
+        flex-direction: column;
+        gap: 15px; /* Vertical gap between stacked input groups */
+    }
+
+    /* Make individual input groups take full width */
+    .input-group {
+        width: 100%;
+    }
 }
