@@ -3,81 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chart Generator</title>
+    <title>Chart Generator Design Copy</title>
     <link rel="stylesheet" href="style.css">
-    <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
-    <h1>Chart Generator</h1>
-
-    <div id="chart-selection">
-        <label for="chart-type">Select Chart Type:</label>
-        <select id="chart-type">
-            <option value="pie">Pie Chart</option>
-            <option value="bar">Bar Chart</option>
-        </select>
-    </div>
-
-    <hr>
-
-    <div id="input-forms-container">
-        
-        <form id="pie-chart-form" class="chart-form">
-            <h2>Pie Chart Specifications</h2>
-
-            <div class="input-group">
-                <label for="pie-chart-title">Chart Title:</label>
-                <input type="text" id="pie-chart-title" value="Sales Distribution" required>
-            </div>
-
-            <div class="input-group">
-                <label for="num-sectors">Number of Sectors (2-6):</label>
-                <input type="number" id="num-sectors" min="2" max="6" value="3" required>
-                <button type="button" id="update-sectors-btn">Update Sectors</button>
-            </div>
-
-            <div class="input-group">
-                <label for="total-value">Total Value of All Sectors:</label>
-                <input type="number" id="total-value" value="1000" min="1" required>
-            </div>
-            
-            <div id="sector-inputs"></div>
-            
-            <button type="submit">Generate Pie Chart</button>
-        </form>
-
-        <form id="bar-chart-form" class="chart-form hidden">
-            <h2>Bar Chart Specifications</h2>
-
-            <div class="input-group">
-                <label for="bar-chart-title">Chart Title:</label>
-                <input type="text" id="bar-chart-title" value="Monthly Performance" required>
-            </div>
-
-            <div class="input-group">
-                <label for="num-bars">Number of Bars (Max 10):</label>
-                <input type="number" id="num-bars" min="2" max="10" value="4" required>
-                <button type="button" id="update-bars-btn">Update Bars</button>
-            </div>
-            
-            <div id="bar-inputs">
-                </div>
-            
-            <button type="submit">Generate Bar Chart</button>
-        </form>
-
-    </div>
-
-    <hr>
-
-    <div id="chart-container">
-        <div id="chart-title-display"></div>
-        <div id="chart-display-area">
-            <svg id="chart-svg"></svg>
-        </div>
-        <div id="legend"></div>
-    </div>
     
-    <script src="script.js"></script>
+    <header class="main-header">
+        <h1>Chart Generator</h1>
+    </header>
+    <!-- <header>
+        <p>Create beautiful bar and pie charts with ease.</p>
+    </header> -->
+
+    <div class="container">
+        <div class="tab-navigation">
+            <button class="tab active">Pie Chart</button>
+            <button class="tab">Bar Chart</button>
+        </div>
+
+        <div class="content-grid">
+            
+            <div class="config-panel">
+                <div class="panel-header">
+                    <h2>Pie Chart Configuration</h2>
+                    <p>Define the properties of your pie chart.</p>
+                </div>
+
+                <form id="pie-chart-form">
+                    <label for="chart-title">Chart Title</label>
+                    <input type="text" id="chart-title" placeholder="e.g. Quarterly Sales">
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="num-slices">Number of Slices</label>
+                            <select id="num-slices">
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="total-value">Total Value</label>
+                            <input type="number" id="total-value" value="100">
+                        </div>
+                    </div>
+
+                    <div class="section-title">Slice Details</div>
+                    
+                    <div class="input-row slice-detail">
+                        <div class="input-group">
+                            <label for="label-1">Slice 1</label>
+                            <input type="text" id="label-1" value="Slice 1">
+                        </div>
+                        <div class="input-group">
+                            <label for="value-1">Value 1</label>
+                            <input type="number" id="value-1" value="50">
+                        </div>
+                    </div>
+
+                    <div class="input-row slice-detail">
+                        <div class="input-group">
+                            <label for="label-2">Slice 2</label>
+                            <input type="text" id="label-2" value="Slice 2">
+                        </div>
+                        <div class="input-group">
+                            <label for="value-2">Value 2</label>
+                            <input type="number" id="value-2" value="50">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="generate-btn">Generate Chart</button>
+                </form>
+            </div>
+
+            <div class="chart-display-panel">
+                <div class="no-chart-content">
+                    <div class="chart-icon"></div>
+                    <h3>No Chart to Display</h3>
+                    <p>Fill out the form and click 'Generate' to see your pie chart.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
 </body>
 </html>
