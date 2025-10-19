@@ -27,7 +27,7 @@ header {
 
 h1 {
     font-size: 1.5rem;
-    font-weight: 400; /* Lighter font weight for the header */
+    font-weight: 400; 
     color: var(--dark-text);
 }
 
@@ -38,32 +38,22 @@ h1 {
 
 /* Update the main header container to ensure it spans the top */
 .main-header {
-    background-color: #f5f5f5; /* Match the light grey background of the image */
+    background-color: #f5f5f5; 
     padding: 20px 0; /* Add vertical padding */
-    text-align: left; /* Align text to the left */
-    /* If you have a max-width on your body/container, you might need to adjust here */
+    text-align: left; /* Align text to the left */   
     border-bottom: 1px solid #e0e0e0; /* Optional: A subtle line below the header */
 }
 
-/* Style the h1 text for "Chartastic" */
+/* Style the h1  */
 .main-header h1 {
-    /* Use the same bold purple color (or very close) */
-    color: #5b2890; 
-    
-    /* Increase size significantly */
-    font-size: 48px; 
-    
-    /* Ensure it's bold */
-    font-weight: 700; 
-    
-    /* Remove default margins for cleaner look */
-    margin: 0; 
-    
-    /* Align the text with the content in the main container (adjust 'auto' if necessary) */
-    max-width: 1200px; /* Should match your main .container max-width */
+    color: #5b2890;       
+    font-size: 48px;   
+    font-weight: 700;    
+    margin: 0;    
+    max-width: 1200px; 
     margin-left: auto;
     margin-right: auto;
-    padding: 0 20px; /* Add horizontal padding to prevent text touching edges */
+    padding: 0 20px;
 }
 
 /* --- Tab Navigation Styling --- */
